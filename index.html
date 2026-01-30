@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Study Assistant — Quiz UI</title>
+
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap" role="main">
+    <h1>AI Study Assistant — Quiz UI</h1>
+    <p class="lead">
+      Upload a PDF or paste text, then generate either Multiple-Choice or Single-Answer questions.
+      Use "Show Answers" to reveal correct answers.
+    </p>
+
+    <div class="grid">
+      <!-- LEFT PANEL -->
+      <div>
+        <div class="card">
+          <label class="small">Upload PDF (optional)</label>
+          <input id="pdfFile" type="file" accept="application/pdf" />
+          <div class="row" style="margin-top:10px;">
+            <button id="uploadPdfBtn">Upload & Extract Summary</button>
+            <span id="uploadStatus" class="status"></span>
+          </div>
+          <p class="small-note">(Sends file to POST /upload_pdf and expects JSON: { "summary": "..." })</p>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="card">
+          <label class="small">Or paste text here</label>
+          <textarea id="sourceText" placeholder="Paste article, lecture notes or summary..." rows="10"></textarea>
+
+          <div class="controls">
+            <button id="genMcq">🟩 Generate Multiple Choice Questions</button>
+            <button id="genSingle" class="alt">🟦 Generate Single Answer Questions</button>
+            <button id="clearBtn" class="ghost">Clear</button>
+            <label style="margin-left:auto;" class="muted">
+              Show answers: <input id="showAnswers" type="checkbox" style="margin-left:6px" />
+            </label>
+          </div>
+
+          <div class="small-note">
+            (When you click a question button the app sends text to
+            <code>POST /generate_quiz</code> with JSON { text, type } and expects { quiz }.)
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card center">
+          <div style="margin-bottom:8px;">
+            <button id="copySummary" class="alt">Copy Summary</button>
+            <button id="downloadSummary" class="alt">Download Summary</button>
+          </div>
+          <div>
+            <button id="copyQuiz" class="alt">Copy Quiz</button>
+            <button id="downloadQuiz" class="alt">Download Quiz</button>
+          </div>
+          <div class="small-note" style="margin-top:8px;">(Download or copy outputs after generation.)</div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div>
+        <div class="card">
+          <label class="small">Summary</label>
+          <div id="summaryOut" class="output" aria-live="polite">No summary yet.</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <label class="small">Quiz</label>
+          <div id="quizOut" class="output" aria-live="polite">No quiz yet.</div>
+          <div class="row" style="margin-top:10px;">
+            <button id="showAnswersBtn" class="alt">Show Answers</button>
+            <button id="hideAnswersBtn" class="alt hidden">Hide Answers</button>
+            <span id="quizStatus" class="status"></span>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <label class="small">API Status</label>
+          <div id="apiStatus" class="muted">Not checked</div>
+          <div style="height:8px"></div>
+          <div class="small-note">If hosted elsewhere, change JS fetch URLs accordingly.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>Made with ❤️ — change endpoints in JS if your backend differs.</footer>
+  </div>
+
+  <!-- Link external JS -->
+  <script src="script.js"></script>
+</body>
+</html>
